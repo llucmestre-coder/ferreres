@@ -6,6 +6,19 @@
   <title>Reformes de banys a Barcelona · Reformes Integrals Ferreres</title>
   <meta name="description" content="Reformes de banys complets a Les Corts i Barcelona, també amb microciment. Lampisteria, plats de dutxa i acabats amb data d'entrega tancada. Més de 30 anys d'ofici.">
   <link rel="canonical" href="https://reformesintegralsferreres.com/reformes-de-banys.html">
+
+<!-- ---------- Idiomes -----------------------------------------------
+     La pàgina està escrita en català i és el català el que indexa
+     Google. El castellà i l'anglès els posa js/i18n.js sobre la mateixa
+     pàgina; ?lang=es i ?lang=en existeixen perquè un enllaç es pugui
+     passar a algú ja en el seu idioma.
+     Aquest script va al <head> i no al final: ha d'arribar abans que es
+     pinti res, o el desplegable d'idioma parpellejaria. -->
+  <link rel="alternate" hreflang="ca" href="https://reformesintegralsferreres.com/reformes-de-banys.html">
+  <link rel="alternate" hreflang="es" href="https://reformesintegralsferreres.com/reformes-de-banys.html?lang=es">
+  <link rel="alternate" hreflang="en" href="https://reformesintegralsferreres.com/reformes-de-banys.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://reformesintegralsferreres.com/reformes-de-banys.html">
+  <script src="js/i18n.js"></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Reformes de banys a Barcelona · Reformes Integrals Ferreres">
   <meta property="og:description" content="Reformes de banys complets a Les Corts i Barcelona, també amb microciment. Lampisteria, plats de dutxa i acabats amb data d'entrega tancada. Més de 30 anys d'ofici.">
@@ -45,6 +58,21 @@
         <a href="contacte.html">Contacte</a>
       </nav>
       <a class="btn btn-primari btn-nav nav-tel" href="tel:+34652337445">652 33 74 45</a>
+      <div class="tria-idioma" data-idioma-tria>
+        <button class="tria-idioma-boto" type="button" data-idioma-boto
+                aria-expanded="false" aria-haspopup="true"
+                aria-label="Idioma de la pàgina">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a7.85 7.85 0 0 1 0-4h3.38a16.6 16.6 0 0 0-.14 2c0 .68.06 1.34.14 2Zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16Zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8ZM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96ZM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38a7.85 7.85 0 0 1 0 4Z"/></svg>
+          <span data-idioma-actual data-sense-traduir>CA</span>
+          <svg class="tria-idioma-punta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15 6 9h12z"/></svg>
+        </button>
+        <!-- Cada idioma es diu com es diu ell mateix, no traduït. -->
+        <ul class="tria-idioma-menu" data-idioma-menu data-sense-traduir hidden>
+          <li><button type="button" data-idioma-opcio="ca" lang="ca">Català</button></li>
+          <li><button type="button" data-idioma-opcio="es" lang="es">Castellano</button></li>
+          <li><button type="button" data-idioma-opcio="en" lang="en">English</button></li>
+        </ul>
+      </div>
       <button class="nav-hamburger" aria-label="Obre el menú" aria-expanded="false" aria-controls="menu-mobil">
         <span></span><span></span><span></span>
       </button>
@@ -64,6 +92,16 @@
     <a href="projectes.html">Projectes</a>
     <a href="contacte.html">Contacte</a>
     <a class="btn btn-primari" href="tel:+34652337445">Truca'ns · 652 33 74 45</a>
+    <!-- Al calaix del mòbil els tres idiomes van a la vista: dins d'un
+         desplegable ja obert no n'hi va un altre. -->
+    <div class="tria-idioma-plana" data-idioma-tria>
+      <span class="tria-idioma-plana-titol">Idioma</span>
+      <div class="tria-idioma-plana-opcions" data-sense-traduir>
+        <button type="button" data-idioma-opcio="ca" lang="ca">Català</button>
+        <button type="button" data-idioma-opcio="es" lang="es">Castellano</button>
+        <button type="button" data-idioma-opcio="en" lang="en">English</button>
+      </div>
+    </div>
   </div>
 
   <main id="contingut">
@@ -230,6 +268,7 @@
     <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.5-1.3-.7-1.8-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.4z"/></svg>
   </a>
 
+  <script src="js/traduccions.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

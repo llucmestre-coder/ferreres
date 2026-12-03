@@ -276,6 +276,125 @@ h1 em, h2 em {
 }
 .mobile-menu .btn { margin-top: 1.5rem; justify-content: center; width: 100%; }
 
+/* ── Tria d'idioma ──
+   Català, castellà i anglès. El desplegable NOMÉS existeix si el JS ha
+   arrencat: js/i18n.js posa `te-js` a l'<html> des del <head>. Sense JS
+   la web és en català i no hi ha res a triar, i un control mort val
+   menys que cap control (§4 del playbook).
+
+   Mateixa alçada i vora que el CTA de telèfon del costat, perquè es
+   llegeixin com dues peces de la mateixa barra. */
+.tria-idioma { display: none; }
+.te-js .tria-idioma { position: relative; display: block; flex: none; }
+
+.tria-idioma-boto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: 1px solid var(--microciment-fosc);
+  border-radius: var(--radi);
+  padding: 0.55em 0.7em;
+  font-family: var(--font-cos);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.tria-idioma-boto:hover,
+.tria-idioma-boto[aria-expanded="true"] { border-color: var(--blau); color: var(--blau); }
+.tria-idioma-boto svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.tria-idioma-punta { width: 11px !important; height: 11px !important; opacity: 0.8; }
+.tria-idioma-boto[aria-expanded="true"] .tria-idioma-punta { transform: rotate(180deg); }
+
+.tria-idioma-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 110;
+  min-width: 11rem;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  background: var(--blanc);
+  border: 1px solid var(--microciment-fosc);
+  border-radius: var(--radi-gran);
+  box-shadow: var(--ombra);
+}
+.tria-idioma-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-radius: var(--radi);
+  padding: 0.6em 0.75em;
+  font-family: var(--font-cos);
+  font-size: 0.95rem;
+  color: var(--tinta);
+  text-align: left;
+  cursor: pointer;
+}
+.tria-idioma-menu button:hover { background: var(--microciment); }
+.tria-idioma-menu button[aria-current="true"] { font-weight: 700; color: var(--blau); }
+
+/* El punt de l'idioma actiu es dibuixa amb CSS: cap caràcter que un
+   lector de pantalla hagi de llegir. Qui ho ha de saber ja ho sap per
+   l'aria-current. */
+.tria-idioma-menu button[aria-current="true"]::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blau);
+  flex: none;
+}
+
+/* La variant del menú mòbil: dins del calaix ja desplegat no n'hi va un
+   altre a dins — els tres idiomes hi van a la vista. */
+.tria-idioma-plana {
+  display: none;
+  margin-top: 0.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--microciment-fosc);
+}
+.tria-idioma-plana-titol {
+  display: block;
+  font-family: var(--font-etiq);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: var(--track-etiq);
+  color: var(--terracota);
+  margin-bottom: 0.6rem;
+}
+.tria-idioma-plana-opcions { display: flex; gap: 0.5rem; }
+.tria-idioma-plana-opcions button {
+  flex: 1;
+  padding: 0.7em 0.4em;
+  background: none;
+  border: 1px solid var(--microciment-fosc);
+  border-radius: var(--radi);
+  font-family: var(--font-cos);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.tria-idioma-plana-opcions button[aria-current="true"] {
+  color: var(--blau);
+  border-color: var(--blau);
+  background: rgba(0, 100, 154, 0.08);
+}
+
+/* Mentre el diccionari no ha arribat, la pàgina encara diu el que diu
+   l'HTML: català. js/i18n.js posa aquesta classe des del <head> i la
+   treu en acabar de traduir; si el diccionari no carregués, la treu
+   igualment al segon i mig. */
+.i18n-pendent body { opacity: 0; }
+
 /* ── Seccions ── */
 .seccio { padding-block: var(--esp-seccio); }
 .seccio-blanca { background: var(--blanc); }
@@ -972,6 +1091,10 @@ h1 em, h2 em {
 @media (max-width: 1020px) {
   .nav-links, .nav-tel { display: none; }
   .nav-hamburger { display: flex; }
+  /* La tria d'idioma segueix el mateix trencament que la resta de la
+     barra: a partir d'aquí se'n va dins del calaix del mòbil. */
+  .te-js .tria-idioma { display: none; }
+  .te-js .tria-idioma-plana { display: block; }
   .serveis-graella, .projectes-graella { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proces-graella, .stats-franja { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats-franja { row-gap: 2rem; }
